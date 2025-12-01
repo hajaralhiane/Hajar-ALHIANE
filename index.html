@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Portfolio</title>
+    <style>
+        /* ------------------------
+           STYLE GLOBAL
+        ------------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        header {
+            background-color: #1a1a1a;
+            color: #fff;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            font-size: 24px;
+        }
+        nav a {
+            color: #fff;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        nav a:hover {
+            color: #287f8a;
+        }
+
+        /* ------------------------
+           SECTION ACCUEIL
+        ------------------------- */
+        .hero {
+            height: 80vh;
+            background-image: url('bureau blue.jpg'); 
+            background-size: cover; 
+            background-position: center;
+            background-repeat: no-repeat; 
+            background-color: rgba(0, 0, 0, 0.4); 
+            background-blend-mode: overlay;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+        }
+       .hero-actions {
+            display: flex;         
+            justify-content: center; 
+            gap: 30px;
+            margin-top: 30px;
+
+        }
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 18px;
+            max-width: 600px;
+        }
+        .btn {
+            margin-top: 20px;
+            padding: 10px 25px;
+            background-color: white;
+            color:  #4CAF50;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background-color: #e0ccde;
+        }
+
+        /* ------------------------
+           SECTION À PROPOS
+        ------------------------- */
+        section {
+            padding: 60px 50px;
+        }
+        h2.section-title {
+            font-size: 30px;
+            font-style: italic;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #222;
+        }
+        .about {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 150px;
+            flex-wrap: wrap;
+        }
+        .about img {
+            width: 250px;
+            height: auto;
+            max-height: 322px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-left: 30px;
+        }
+        .about p {
+            max-width: 700px;
+            line-height: 1.7;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* ------------------------
+           SECTION PROJETS
+        ------------------------- */
+        /* SECTION PROJETS */
+#projects {
+    padding: 60px 20px;
+    background-color: #fff; /* Fond blanc pour cette section */
+    text-align: center;
+}
+
+#projects .section-title {
+    color: #333;
+    margin-bottom: 40px;
+    font-size: 2.5em;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Grille pour 3 projets par ligne */
+    gap: 30px; /* Espace entre les projets */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Styles pour CHAQUE BLOC DE PROJET */
+.project {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 30px; /* Augmenter un peu le padding pour correspondre */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Ombre légère */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    text-align: left; /* Alignement du texte à gauche */
+    position: relative; /* Nécessaire pour le pseudo-élément ::before */
+    overflow: hidden; /* Pour que la bordure supérieure reste à l'intérieur */
+}
+
+/* Effet au survol */
+.project:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* La bande verte en haut du bloc */
+.project::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px; /* Épaisseur de la bordure */
+    background-color: #4CAF50; /* Couleur verte */
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.project img {
+    max-width: 100%;
+    height: 200px; /* Taille fixe pour les images */
+    object-fit: cover; /* Recadrer les images pour qu'elles s'adaptent */
+    border-radius: 8px; /* Bords légèrement arrondis pour l'image */
+    margin-bottom: 20px;
+}
+
+.project h3 {
+    color: #4CAF50; /* Couleur verte pour le titre du projet */
+    font-size: 1.5em;
+    margin-top: 15px; /* Pour laisser de l'espace sous la barre verte */
+    margin-bottom: 15px;
+}
+
+.project p {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.project .project-btn {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.project .project-btn:hover {
+    background-color: #45a049;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    .projects {
+        grid-template-columns: 1fr; /* Une seule colonne sur les petits écrans */
+    }
+}
+.citation-section {
+    /* Conteneur principal pour le centrage et le fond */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 350px;
+    padding: 30px;
+    background-color: #f7f7f7; /* Fond très clair */
+}
+
+.citation-texte {
+    /* La carte blanche stylisée pour le blockquote */
+    position: relative;
+    max-width: 650px;
+    padding: 60px 50px 40px; /* Plus d'espace intérieur pour un look premium */
+    margin: 0; /* Important pour ne pas avoir de marge par défaut */
+    background-color: #ffffff;
+    border: none;
+    border-radius: 18px; /* Coins bien arrondis */
+    text-align: center;
+    
+    /* Ombre douce pour l'effet flottant (plusieurs couches pour la profondeur) */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05),
+                0 20px 40px rgba(0, 0, 0, 0.08);
+    
+    /* Style du texte principal */
+    font-family: 'Georgia', serif; /* Police avec empattement pour l'élégance */
+    font-size: 2.1em;
+    font-style: italic;
+    font-weight: 400;
+    color: #004d66; /* Bleu foncé/encre, plus sophistiqué que le noir */
+    line-height: 1.4;
+}
+
+/* --- Création des Guilemets Flottants avec Pseudo-éléments --- */
+
+.citation-texte::before {
+    content: "“";
+    position: absolute;
+    top: -60px;
+    left: -30px;
+    font-size: 10em;
+    line-height: 1;
+    color: rgba(178, 190, 195, 0.15); 
+    transform: rotate(-10deg); 
+    z-index: 1; 
+}
+
+.citation-texte::after {
+    content: "”";
+    position: absolute;
+    bottom: -200px;
+    right: -10px;
+    font-size: 10em;
+    line-height: 1;
+    color: rgba(178, 190, 195, 0.15); 
+    transform: rotate(10deg);
+    z-index: 1;
+}
+
+/* --- Style de l'Auteur --- */
+
+.citation-auteur {
+    text-align: center; 
+    margin-top: -30px; 
+    font-size: 1.1em;
+    font-weight: 600;
+    font-family: 'Arial', sans-serif;
+    color: #0a0a0a; 
+    position: relative;
+    z-index: 3; 
+}
+/* SECTION CERTIFICATIONS & ENGAGEMENT */
+#engagement {
+    padding: 60px 20px;
+    background-color: #f9f9f9; 
+    text-align: center;
+}
+
+#engagement .section-title {
+    color: #333;
+    margin-bottom: 40px;
+    font-size: 2.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#engagement .section-title i {
+    margin-right: 15px;
+    color: #4CAF50; /* Couleur pour l'icône principale */
+}
+
+.engagement-grid {
+    /* Assure que la grille a 3 colonnes sur grand écran et s'adapte */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px; 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.engagement-block {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    text-align: left; 
+    position: relative;
+    overflow: hidden;
+}
+
+.engagement-block:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* Bordure supérieure verte pour tous les blocs par défaut */
+.engagement-block::before { 
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px; 
+    background-color: #4CAF50; /* Vert pour les certifications */
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+/* OPTIONNEL : Changer la couleur de la bordure du bloc de bénévolat si vous voulez les différencier */
+/*
+.benevolat-block::before {
+    background-color: #FFA500; 
+}
+*/
+
+.engagement-block h3 {
+    color: #4CAF50; 
+    font-size: 1.6em;
+    margin-top: 15px; 
+    margin-bottom: 15px;
+}
+
+.engagement-block p {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.engagement-block .competences {
+    margin-top: 20px;
+    color: #777;
+    font-size: 0.95em;
+    display: flex;
+    align-items: flex-start; /* Aligner l'icône et le texte */
+}
+
+.engagement-block .competences i {
+    margin-right: 10px;
+    color: #FFA500; /* Couleur pour l'icône du ruban */
+    font-size: 1.2em;
+    padding-top: 3px; /* Alignement visuel avec le texte */
+}
+
+.engagement-block .block-btn {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.engagement-block .block-btn:hover {
+    background-color: #45a049;
+}
+
+
+/* RESPONSIVE DESIGN pour les appareils mobiles */
+@media (max-width: 768px) {
+    .engagement-grid {
+        grid-template-columns: 1fr; /* Une seule colonne sur les petits écrans */
+    }
+}        /* ------------------------
+           SECTION CONTACT
+        ------------------------- */
+        .contact {
+            text-align: center;
+        }
+        .contact a {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px 20px;
+            border: 2px solid  #4CAF50;
+            color:  #4CAF50;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .contact a:hover {
+            background-color:  #4CAF50;
+            color: white;
+        }
+
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1> Portfolio</h1>
+        <nav>
+            <a href="#accueil">Accueil</a>
+            <a href="#about">À propos</a>
+            <a href="#projects">Projets</a>
+            <a href="#engagement">Certificats</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- SECTION ACCUEIL -->
+    <section class="hero" id="accueil">
+        <h2>Salut, je suis Hajar 👋</h2>
+      <div class="hero-actions">
+        <a href="#projects" class="btn">Voir mes projets</a>
+        <a href="my cv.pdf" target="_blank" class="btn btn-cv">Voici mon CV</a>
+      </div>
+    </section>
+
+    <!-- SECTION À PROPOS -->
+    <section id="about">
+        <h2 class="section-title">À propos de moi</h2>
+        <div class="about">
+            <img src="ma photo.jpg" alt="Photo de hajar">
+            <p>
+     Une jeune étudiante qui croit bien que la créativité et la performance marketing vivent dans les chiffres. Étudiante en deuxième année de Master Marketing Digital & Management des Médias Sociaux, ma passion réside dans l'art de décortiquer les données pour révéler les leviers de croissance cachés. Forte d'une solide compréhension des écosystèmes digitaux et des tendances sociales, j'ai développé une affinité particulière pour l'analyse des performances et la transformation des insights en stratégies concrètes et optimisées. Je suis actuellement à la recherche d'un stage de fin d'études stimulant, où je pourrai appliquer mes compétences. Mon objectif est clair : intégrer votre équipe pour convertir vos données en actions rentables. Jetez un œil aux projets ci-dessous pour découvrir comment j'ai déjà utilisé l'analyse pour impacter le digital.
+            </p>
+        </div>
+    </section>
+
+    <!-- SECTION PROJETS -->
+    <section id="projects">
+        <h2 class="section-title">Mes Projets</h2>
+        <div class="projects">
+            <div class="project">
+                <img src="image-spss.jpeg" alt="Capture d'écran de Projet 1">
+                <h3>Rapport audit marketing & Recommandations opérationnelles </h3>
+                <p>Réalisation d'un audit marketing complet pour Tweadup, une start-up spécialisée dans la transformation digitale et la formation professionnelle, dans le but d'établir un diagnostic stratégique et de formuler des recommandations opérationnelles concrètes. La méthodologie a reposé sur une analyse approfondie des canaux numériques et une étude des attentes clients. J'ai utilisé le logiciel SPSS pour l'analyse des données d'enquête permettant de transformer des données brutes en insights clés sur la performance des canaux et la satisfaction client</p>
+             <a href="rapport d'audit marketing.pdf" download="prepa nouib.pdf" class="project-btn">voir le rapport</a>
+            </div>
+            <div class="project">
+                <img src="image-canva.webp" alt="capture d'écran de Projet 2">
+                <h3>Création des visuels d'annonces</h3>
+                <p>Maîtrise avancée de l'outil de design Canva pour la conception de supports de communication visuelle destinés aux campagnes numériques. J'ai conçu des formats optimisés pour les plateformes sociales (Facebook, Instagram, TikTok) afin de traduire efficacement les stratégies marketing en contenu engageant, assurant la cohérence de la marque et la maximisation de l'impact publicitaire.</p>
+           <a href="galerie_projet_2.html" target="_blank" class="project-btn">Voir le projet</a>
+            </div>
+            <div class="project">
+                <img src="image-powerbi.png" alt="capture d'écran de Projet 3">
+                <h3>Réalisation des tableaux de bord en power bi</h3>
+                <p>J'ai conçu un tableau de bord Power BI interactif pour segmenter et analyser le profil client. En utilisant le langage DAX pour calculer des métriques clés , j'ai transformé des données brutes en une vue claire qui permet d'identifier rapidement les segments de marché les plus performants et de comprendre leur comportement (fréquence de visite sur le web). Ce projet met en évidence ma capacité à modéliser des données et à créer des visualisations ciblées facilitant la prise de décision marketing stratégique.</p>
+            <a href="https://github.com/hajaralhiane/power-bi-projects/blob/main/PROJET%20BI.pbix" target="_blank" class="project-btn">Voir le projet</a>
+            </div>
+      
+
+        <div class="project">
+            <img src="image-wordpress.webp" alt="capture d'écran de projet 5">
+            <h3>Création de site web par wordpress</h3>
+            <p>J'ai conçu et développé Tamimt Sweets, une plateforme de commerce électronique complète dédiée à la vente en ligne de pâtisseries artisanales et de gâteaux personnalisés (J'ai utilisé WordPress comme CMS de base). Le design de Tamimt Sweets a été méticuleusement élaboré pour évoquer la gourmandise, l'élégance et la qualité artisanale des produits. La palette de couleurs principale s'articule autour d'un beige doux combiné au rose pastel, créant une ambiance chaleureuse et appétissante. En complément du développement technique, j'ai pris en charge le branding visuel du projet, utilisant Canva pour créer le logo, des visuels percutants et des images de produits cohérentes avec l'identité de marque.</p>
+        <a href="tamimt-sweets-gallery.html" target="_blank" class="project-btn">Voir le projet</a>
+        </div>
+
+        <div class="project">
+            <img src="image-html.avif" alt="capture d'écran de projet 6">
+            <h3> Développement web html</h3>
+            <p>Maîtrise fondamentale du langage HTML5 pour structurer l'intégralité du contenu web, garantissant une fondation sémantique claire et accessible pour tous les projets. Compétences spécifiques en organisation du document </p>
+        <a href="galerie_projet_5.html" target="_blank" class="project-btn">Voir le projet</a>
+        </div>
+        </div>
+    </section>
+<section class="citation-section">
+    <blockquote class="citation-texte">
+        La créativité est l'intelligence qui s'amuse.
+    </blockquote>
+    <p class="citation-auteur">
+        — Albert Einstein
+    </p>
+</section>
+<section id="engagement">
+    <h2 class="section-title">
+        <i class="fas fa-handshake"></i> Certifications & Engagement
+    </h2>
+
+    <div class="engagement-grid">
+
+        <div class="engagement-block cert-block">
+            <h3>Certification : montage et production vidéos</h3>
+            <p>Formation en « Techniques de Montage Photo et Vidéo », au sein de la Faculté des Sciences Juridiques, Économiques et Sociales de Kelaâ des Sraghna.</p>
+            
+            <div class="competences">
+                <i class="fas fa-ribbon"></i> 
+                <span>Compétences :Création de Contenu Audiovisuel,montage des vidéos,Post-Production Image..</span>
+            </div>
+            <a href="image-montage.jpg" target="_blank" class="block-btn">Voir le Certificat</a>
+        </div>
+
+        <div class="engagement-block cert-block">
+            <h3>Certification : audit marketing digital</h3>
+            <p>une formation d'un mois sur l'élaboration des rapports audit marketing digital, au sein de la faculté des sciences juridiques, économiques et sociales de Kelâa des Sraghna.</p>
+      
+            <div class="competences">
+                <i class="fas fa-ribbon"></i> 
+                <span>Compétences : Évaluation Stratégique et Diagnostic,Maîtrise des Outils d'Analyse et de Reporting,Audits Spécifiques et Recommandations.</span>
+            </div>
+            <a href="image-audit.jpg" target="_blank" class="block-btn">Voir le Certificat</a>
+        </div>
+
+        <div class="engagement-block benevolat-block">
+            <h3>Engagement social et bénévolats</h3>
+            <p>Participation active à une initiative bénévole d'envergure organisée par FSJES Kelaa des Sraghna dans la région d'Al Haouz-Ighil.J'ai contribué activement à la construction d'infrastructures sportives (football), à la rénovation et à la remise en état de la salle d'étude et à la logistique de distribution de vêtements.</p>
+            
+            <div class="competences">
+                <i class="fas fa-ribbon"></i> 
+                <span>Compétences : Logistique événementielle, communication interne, travail collaboratif, gestion de projet.</span>
+            </div>
+            <a href="" target="_blank" class="block-btn">En savoir plus</a>
+        </div>
+        
+    </div>
+</section>
+    <!-- SECTION CONTACT -->
+    <section id="contact">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact">
+            <p>Alors on travail ensemble ?
+             📞 Discutons-en !</p>
+            <a href="mailto:hajaralhiane123@gmail.com">✉ Envoyer un email</a>
+            <a href="https://www.linkedin.com/in/hajar-alhiane-076184335?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BwMEwhvB6Q0ykoiMXaB968Q%3D%3D" target="_blank">🔗 Mon LinkedIn</a>
+            <a href="https://www.instagram.com/alhianehajar02?igsh=ZjFiNW1xa3ViNTc4" target="_blank">🔗 Mon instagram</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 Mon Portfolio - hajar alhiane</p>
+    </footer>
+
+</body>
+</html>
